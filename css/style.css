@@ -100,6 +100,11 @@
 		.side-nav a:hover,.side-nav a.active{background:var(--accent-soft);color:var(--accent);}
 		.side-nav svg{width:17px;height:17px;}
 
+		/* 顶部滑动光条 */
+		.nav-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:60;overflow:hidden;pointer-events:none;}
+		.nav-progress:after{content:"";position:absolute;top:0;left:0;width:38%;height:100%;border-radius:9999px;background:linear-gradient(90deg,transparent,var(--accent),transparent);animation:nav-progress-slide 1.6s ease-in-out infinite;}
+		@keyframes nav-progress-slide{0%{transform:translateX(-100%);}100%{transform:translateX(360%);}}
+
 		/* ===== bento 板 ===== */
 		.board-wrap{max-width:1120px;margin:0 auto;padding:92px 24px 90px;}
 		.board{
@@ -111,10 +116,10 @@
 		.tile{
 			background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
 			padding:20px;position:relative;overflow:hidden;
-			transition:background .2s ease,border-color .2s ease;
+			transition:background .2s ease,border-color .2s ease,transform .2s ease;
 			display:flex;flex-direction:column;
 		}
-		.tile:hover{background:var(--card-hover);border-color:var(--border-hover);}
+		.tile:hover{background:var(--card-hover);border-color:var(--border-hover);transform:translateY(-2px);}
 		.tile.dragging{opacity:.45;cursor:grabbing;}
 
 		/* 定位 */
@@ -201,8 +206,9 @@
 		.photo-row.bottom{top:56%;animation-direction:reverse;animation-duration:32s;}
 		.photo-row img{
 			height:110px;width:147px;object-fit:cover;border-radius:12px;
-			filter:brightness(.8);
+			filter:brightness(.8);transition:transform .25s ease,filter .25s ease;
 		}
+		.photo-row img:hover{transform:scale(1.06);filter:brightness(.95);}
 		@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 
 		/* ===== 标签云 ===== */
@@ -269,11 +275,13 @@
 		.cover-wrap{position:relative;flex-shrink:0;}
 		.music-cover{width:100px;height:100px;border-radius:12px;object-fit:cover;display:block;}
 		.eq{position:absolute;left:6px;bottom:6px;display:flex;align-items:flex-end;gap:2px;height:18px;}
-		.eq i{width:3px;background:#f472b6;border-radius:1px;}
-		.eq i:nth-child(1){height:8px;}
-		.eq i:nth-child(2){height:14px;}
-		.eq i:nth-child(3){height:10px;}
-		.eq i:nth-child(4){height:16px;}
+		.eq i{width:3px;height:100%;background:#f472b6;border-radius:1px;transform-origin:bottom;animation:eq-bar 1.05s ease-in-out infinite;animation-play-state:paused;}
+		.eq i:nth-child(1){animation-delay:0s;}
+		.eq i:nth-child(2){animation-delay:.16s;}
+		.eq i:nth-child(3){animation-delay:.32s;}
+		.eq i:nth-child(4){animation-delay:.48s;}
+		body.is-playing .eq i{animation-play-state:running;}
+		@keyframes eq-bar{0%,to{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 		.music-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
 		.music-info h3{font-size:16px;}
 		.music-info .artist{color:var(--text-2);font-size:13px;}

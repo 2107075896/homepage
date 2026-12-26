@@ -230,8 +230,8 @@
 				if(home.next)home.next.addEventListener('click',function(){go(cur+1);});
 				if(pg.next)pg.next.addEventListener('click',function(){go(cur+1);});
 				if(pg.prev)pg.prev.addEventListener('click',function(){go(cur-1);});
-				audio.addEventListener('play',function(){playing=true;syncIcon();});
-				audio.addEventListener('pause',function(){playing=false;syncIcon();});
+				audio.addEventListener('play',function(){playing=true;document.body.classList.add('is-playing');syncIcon();});
+				audio.addEventListener('pause',function(){playing=false;document.body.classList.remove('is-playing');syncIcon();});
 				audio.addEventListener('ended',function(){go(cur+1);});
 				audio.addEventListener('timeupdate',function(){
 					var w=audio.duration?audio.currentTime/audio.duration*100:0;
