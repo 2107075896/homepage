@@ -1,0 +1,110 @@
+[
+  {
+    "href": "https://alxian.cn",
+    "name": "wuxian's web",
+    "desc": "wuxian's web",
+    "count": 11,
+    "shot": "assets/friend/alxian.cn.webp",
+    "avatar": "https://dn-qiniu-avatar.qbox.me/avatar/d3240eb993a7189f0159258770fb1a1c?s=40&r=G",
+    "avatarText": "W"
+  },
+  {
+    "href": "https://m.senlinm.cn",
+    "name": "小林笔记",
+    "desc": "轻生活，秒上签",
+    "count": 20,
+    "shot": "assets/friend/m.senlinm.cn.webp",
+    "avatar": "https://m.senlinm.cn/logo.png",
+    "avatarText": "小"
+  },
+  {
+    "href": "https://lxya.net",
+    "name": "熙の主页",
+    "desc": "一个热衷于分享资源/教程/生活的站长",
+    "count": null,
+    "shot": "assets/friend/lxya.net.webp",
+    "avatar": "https://lxya.net/api/images/a7630eac-ec4b-4729-ae67-461d7a48c0d9",
+    "avatarText": "熙"
+  },
+  {
+    "href": "https://blog.dao.js.cn/",
+    "name": "懋和道人",
+    "desc": "李懋和，俗名李栋梁。书法、国画爱好者，互联网安全与前端建设者。",
+    "count": null,
+    "shot": null,
+    "avatar": "https://cn.cravatar.com/avatar/37d41e2b550633a30f5d41de61c1aa92?s=400&r=G&d=mp&ver=1754413756",
+    "avatarText": "懋"
+  },
+  {
+    "href": "https://cuixiping.com/",
+    "name": "崔话记",
+    "desc": "向着理想的方向，爬一会儿，躺一会儿",
+    "count": null,
+    "shot": "assets/friend/cuixiping.com.webp",
+    "avatar": "https://cuixiping.com/blog/logo-cat.svg",
+    "avatarText": "崔"
+  },
+  {
+    "href": "http://blog.sfsa.xin",
+    "name": "SFSA小站",
+    "desc": "分享/日常",
+    "count": 10,
+    "shot": "assets/friend/blog.sfsa.xin.webp",
+    "avatar": "http://blog.sfsa.xin/img/SFSA.png",
+    "avatarText": "S"
+  },
+  {
+    "href": "https://www.gxsnote.cn",
+    "name": "高先生笔记",
+    "desc": "个人笔记，网站建设等，致力创造一个高质量分享平台",
+    "count": 10,
+    "shot": "assets/friend/www.gxsnote.cn.webp",
+    "avatar": "http://q1.qlogo.cn/g?b=qq&nk=67031002&s=100",
+    "avatarText": "高"
+  },
+  {
+    "href": "https://sweetjing.cc/",
+    "name": "半截の诗",
+    "desc": "保持热爱，奔赴山海。",
+    "count": null,
+    "shot": "assets/friend/sweetjing.cc.webp",
+    "avatar": "https://q1.qlogo.cn/g?b=qq&nk=1486823198&s=640",
+    "avatarText": "半"
+  },
+  {
+    "href": "https://liuyuyang.net",
+    "name": "宇阳",
+    "desc": "逐渐强大的全栈工程师",
+    "count": null,
+    "shot": "assets/friend/liuyuyang.net.webp",
+    "avatar": "https://q1.qlogo.cn/g?b=qq&nk=3311118881&s=640",
+    "avatarText": "宇"
+  },
+  {
+    "href": "https://9sb.net",
+    "name": "记录生活，精彩一刻",
+    "desc": "资源共享生活学习",
+    "count": null,
+    "shot": "assets/friend/9sb.net.webp",
+    "avatar": "https://9sb.net/logo.svg",
+    "avatarText": "记"
+  },
+  {
+    "href": "https://ihello.cc",
+    "name": "小稚生活志",
+    "desc": "记录生活点滴",
+    "count": 10,
+    "shot": "assets/friend/ihello.cc.webp",
+    "avatar": "https://s2.loli.net/2024/12/07/l8hJWtF39wyHcEK.jpg",
+    "avatarText": "小"
+  },
+  {
+    "href": "https://www.david03.top",
+    "name": "Davidの3号基地",
+    "desc": "站点描述",
+    "count": 10,
+    "shot": "assets/friend/www.david03.top.webp",
+    "avatar": "https://www.david03.top/favicon.ico",
+    "avatarText": "D"
+  }
+]

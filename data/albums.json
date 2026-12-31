@@ -1,0 +1,130 @@
+[
+  {
+    "name": "Daily",
+    "count": 6,
+    "shots": [
+      {
+        "style": "left:20%;top:18%;width:62%;transform:rotate(-6deg);z-index:4",
+        "src": "assets/photos/lg/day1.webp"
+      },
+      {
+        "style": "left:24%;top:24%;width:56%;transform:rotate(-2deg);z-index:3",
+        "src": "assets/photos/lg/day2.webp"
+      },
+      {
+        "style": "left:18%;top:20%;width:60%;transform:rotate(3deg);z-index:2",
+        "src": "assets/photos/lg/day3.webp"
+      },
+      {
+        "style": "left:22%;top:14%;width:52%;transform:rotate(7deg);z-index:1",
+        "src": "assets/photos/lg/day9.webp"
+      },
+      {
+        "style": "left:20%;top:18%;width:62%;transform:rotate(0deg);z-index:0",
+        "src": "assets/photos/lg/day11.webp"
+      },
+      {
+        "style": "left:20%;top:18%;width:62%;transform:rotate(0deg);z-index:0",
+        "src": "assets/photos/lg/day7.webp"
+      }
+    ]
+  },
+  {
+    "name": "Streets",
+    "count": 9,
+    "shots": [
+      {
+        "style": "left:20%;top:18%;width:62%;transform:rotate(-6deg);z-index:4",
+        "src": "assets/photos/lg/city1.webp"
+      },
+      {
+        "style": "left:24%;top:24%;width:56%;transform:rotate(-2deg);z-index:3",
+        "src": "assets/photos/lg/city3.webp"
+      },
+      {
+        "style": "left:18%;top:20%;width:60%;transform:rotate(3deg);z-index:2",
+        "src": "assets/photos/lg/city11.webp"
+      },
+      {
+        "style": "left:22%;top:14%;width:52%;transform:rotate(7deg);z-index:1",
+        "src": "assets/photos/lg/city13.webp"
+      },
+      {
+        "style": "left:20%;top:18%;width:62%;transform:rotate(0deg);z-index:0",
+        "src": "assets/photos/lg/city14.webp"
+      },
+      {
+        "style": "left:20%;top:18%;width:62%;transform:rotate(0deg);z-index:0",
+        "src": "assets/photos/lg/city18.webp"
+      },
+      {
+        "style": "left:20%;top:18%;width:62%;transform:rotate(0deg);z-index:0",
+        "src": "assets/photos/lg/city9.webp"
+      },
+      {
+        "style": "left:20%;top:18%;width:62%;transform:rotate(0deg);z-index:0",
+        "src": "assets/photos/lg/city5.webp"
+      },
+      {
+        "style": "left:20%;top:18%;width:62%;transform:rotate(0deg);z-index:0",
+        "src": "assets/photos/lg/city4.webp"
+      }
+    ]
+  },
+  {
+    "name": "Nature",
+    "count": 6,
+    "shots": [
+      {
+        "style": "left:20%;top:18%;width:62%;transform:rotate(-6deg);z-index:4",
+        "src": "assets/photos/lg/nat1.webp"
+      },
+      {
+        "style": "left:24%;top:24%;width:56%;transform:rotate(-2deg);z-index:3",
+        "src": "assets/photos/lg/nat2.webp"
+      },
+      {
+        "style": "left:18%;top:20%;width:60%;transform:rotate(3deg);z-index:2",
+        "src": "assets/photos/lg/nat3.webp"
+      },
+      {
+        "style": "left:22%;top:14%;width:52%;transform:rotate(7deg);z-index:1",
+        "src": "assets/photos/lg/nat4.webp"
+      },
+      {
+        "style": "left:20%;top:18%;width:62%;transform:rotate(0deg);z-index:0",
+        "src": "assets/photos/lg/nat5.webp"
+      },
+      {
+        "style": "left:20%;top:18%;width:62%;transform:rotate(0deg);z-index:0",
+        "src": "assets/photos/lg/nat8.webp"
+      }
+    ]
+  },
+  {
+    "name": "Travel",
+    "count": 5,
+    "shots": [
+      {
+        "style": "left:20%;top:18%;width:62%;transform:rotate(-6deg);z-index:4",
+        "src": "assets/photos/lg/trv1.webp"
+      },
+      {
+        "style": "left:24%;top:24%;width:56%;transform:rotate(-2deg);z-index:3",
+        "src": "assets/photos/lg/trv2.webp"
+      },
+      {
+        "style": "left:18%;top:20%;width:60%;transform:rotate(3deg);z-index:2",
+        "src": "assets/photos/lg/trv4.webp"
+      },
+      {
+        "style": "left:22%;top:14%;width:52%;transform:rotate(7deg);z-index:1",
+        "src": "assets/photos/lg/trv6.webp"
+      },
+      {
+        "style": "left:20%;top:18%;width:62%;transform:rotate(0deg);z-index:0",
+        "src": "assets/photos/lg/trv7.webp"
+      }
+    ]
+  }
+]

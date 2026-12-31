@@ -86,7 +86,7 @@
 				var h=(location.hash||"").slice(1);
 				var name=VIEWS[h]?h:"home";
 				showView(name);
-				document.querySelectorAll(".side-nav a").forEach(function(x){
+				document.querySelectorAll("[data-nav]").forEach(function(x){
 					x.classList.toggle("active",x.getAttribute("data-nav")===name);
 				});
 			}
@@ -125,36 +125,7 @@
 			(function(){
 				var list=document.getElementById('postList');
 				if(!list)return;
-				var POSTS=[
-					{d:'2026.12.10',t:'把博客接进 GitHub：用 opencode Action 在云端自动迭代',p:'试试给博客装上一套云端工作流：在 issue 里敲一句 /oc，GitHub Action 就会唤醒 opencode，帮我改代码、写文章、提 PR。这篇既是一次发布测试，也是一次记录。',tags:['建站','GitHub Actions','opencode']},
-					{d:'2026.09.14',t:'从 Typecho 迁移到 Astro：一个更轻的站点',p:'Typecho 时代结束了：内容全部迁到 Astro 静态站，评论尚未迁移；旧主题 Zyang 与新项目都将开源。聊聊新主页的设计理念。',tags:['建站','Astro','Typecho']},
-					{d:'2026.08.14',t:'Markdown 魔法块：34 种花式组件渲染全展示',p:'本站 Markdown 插件升级：代码块即组件。折叠菜单、标签页、按钮、时间线、定价表……零 JS 依赖（除复制按钮），一篇文章全部演示。',tags:['本站','Markdown','实用分享']},
-					{d:'2026.06.30',t:'我对 AI 的思考',p:'与 AI 深度交互后的思考碎片：为什么 Skills 能决定 AI 的导向，而训练数据不能？',tags:['灵感相关']},
-					{d:'2026.06.30',t:'Pi Agent Core：极简 AI Coding Agent 核心解析',p:'Pi：只有四个工具的极简 AI Coding Agent，拆开核心看看它强在哪。',tags:['实用分享']},
-					{d:'2025.10.29',t:'锐捷校园网认证工具',p:'基于 Electron 的锐捷校园网自动认证工具：掉线自动重连的校园网神器。',tags:['实用分享']},
-					{d:'2025.07.09',t:'一个综合树维教务系统的选课排课客户端基于 Node.js',p:'基于 Node.js 的树维教务选课排课客户端：从排课算法到 WebUI 的完整设计。',tags:['实用分享']},
-					{d:'2025.04.01',t:'使用 JavaScript 手写 json-parse',p:'花了一下午加一晚上，用 JavaScript 从零手写一个 JSON.parse。',tags:['实用分享']},
-					{d:'2025.02.26',t:'Archlinux 保姆级安装教程',p:'从分区到桌面环境的保姆级 Arch Linux 安装教程，实体机踩坑全记录。',tags:['实用分享']},
-					{d:'2025.02.01',t:'闲来无事 · Vue3 实现贪吃蛇小游戏',p:'用 Vue3 写一个贪吃蛇小游戏：网格、难度、穿墙……玩法全自定义。',tags:['实用分享']},
-					{d:'2025.01.05',t:'Zyang：一款从 0 打造的优雅 Typecho 主题',p:'Zyang：一款从 0 打造的优雅 Typecho 主题，Beta 版本正式发布。',tags:['实用分享']},
-					{d:'2024.12.23',t:'全新开源个人主页 · ZYYO 主页',p:'全新开源个人主页 ZYYO 主页：PHP 后台、多主题切换、一切可配置。',tags:['实用分享','开源','主页']},
-					{d:'2024.01.02',t:'第一辆自行车 · 喜德盛 AD300 拿下',p:'青春无价，全款拿下——第一辆公路车喜德盛 AD300 的提车记。',tags:['闲言碎语']},
-					{d:'2023.12.15',t:'临近期末的近况',p:'雪天、停训与偷闲——期末前的一段跑步与生活近况。',tags:['闲言碎语']},
-					{d:'2023.12.03',t:'新跑表 · 华为 GT Runner',p:'第一块专业跑表华为 GT Runner 的开箱与上手体验。',tags:['闲言碎语']},
-					{d:'2023.11.20',t:'从今天开始励志当一个高级前端工程师',p:'一个简单的目标：从今天开始，励志当一个高级前端工程师。',tags:['闲言碎语']},
-					{d:'2023.11.06',t:'ZYYO 一款个人类型 Typecho 主题',p:'ZYYO 主题：一款免费的三栏 Typecho 主题，整包仅 0.4MB，极速响应。',tags:['记录点滴','开源','Typecho']},
-					{d:'2023.09.02',t:'进大学第一天小记',p:'站票进大学：开学第一天的火车、网约车，和终于到达的西亚斯。',tags:['记录点滴']},
-					{d:'2023.08.20',t:'实践 · 动手制作麦芽糖',p:'糯米和小麦，几道工序——复刻小时候街边卖的麦芽糖。',tags:['记录点滴','实践','制作']},
-					{d:'2023.08.10',t:'零刻 EQ12 mini 主机当做网站服务器',p:'卖掉手表、组装迷你主机：把网站服务器搬回家的一整套折腾。',tags:['实用分享','主机','组装']},
-					{d:'2023.08.05',t:'圆梦郑州西亚斯',p:'被郑州西亚斯录取了——从档案投出到查到专业的那几天。',tags:['记录点滴']},
-					{d:'2023.07.27',t:'开始尝试自己开发主题',p:'看到大佬自己开发的主题，决定边学边做——高中生主题开发之路的开始。',tags:['记录点滴','Typecho','主题']},
-					{d:'2023.07.22',t:'关于我阿里云对象存储被盗刷',p:'深夜打游戏突然被扣费：阿里云 OSS 被盗刷 180 元的经历与复盘。',tags:['实用分享','阿里云']},
-					{d:'2023.07.20',t:'关于更换网站环境遇到的问题',p:'换域名、备案、搬家——网站环境迁移过程中踩过的那些坑。',tags:['实用分享','网站','阿里云']},
-					{d:'2023.07.18',t:'第一次旅游 · 西安',p:'高考后的第一次旅行：62.5 元的火车票，从彭雪枫纪念馆到西安。',tags:['记录点滴','旅行','西安']},
-					{d:'2023.07.03',t:'毕业季 · 我潦草的三年收场了',p:'高考完的深夜，写给潦草收场的三年——一篇迟来的毕业总结。',tags:['灵感相关','高中','毕业']},
-					{d:'2023.03.11',t:'快高考了，关于最近的状态',p:'高考前的深夜碎碎念：理想、成绩单，和剩下不到 90 天的时间。',tags:['灵感相关','高中','高考']},
-					{d:'2022.06.20',t:'摔了一跤，差点死了',p:'晚自习后的一场意外摔倒，和差点没了的六月十九号晚上。',tags:['记录点滴','事故','摔跤']}
-				];
+				var POSTS=window.__POSTS||[];
 				var PER=8,page=1,kw='';
 				var prev=document.getElementById('blogPrev');
 				var next=document.getElementById('blogNext');
@@ -179,6 +150,7 @@
 					if(next)next.disabled=page>=pages;
 					if(info)info.textContent=arr.length?('Page '+page+' / '+pages):'';
 				}
+				document.addEventListener('content-ready',function(){POSTS=window.__POSTS||[];page=1;render();});
 				if(prev)prev.addEventListener('click',function(){if(page>1){page--;render();}});
 				if(next)next.addEventListener('click',function(){var pages=Math.max(1,Math.ceil(filtered().length/PER));if(page<pages){page++;render();}});
 				if(search)search.addEventListener('input',function(){kw=search.value.trim();page=1;render();});
@@ -263,18 +235,23 @@
 					if(img.complete)done();
 					cap.textContent=imgs[idx].name+' '+(idx+1)+'/'+imgs.length;
 				}
-				function open(album){
+				function open(album,start){
 					var name=album.querySelector('.album-name');
 					imgs=[...album.querySelectorAll('.polaroid img')].map(function(x){return {src:x.src,name:name?name.textContent:''};});
 					// 预加载本组全部图片，避免切到未缓存图时短暂空白
 					imgs.forEach(function(x){var p=new Image();p.src=x.src;});
-					show(0);
+					show(start||0);
 					lb.hidden=false;lb.setAttribute('aria-hidden','false');
 					document.body.style.overflow='hidden';
 				}
 				function closeBox(){lb.hidden=true;lb.setAttribute('aria-hidden','true');document.body.style.overflow='';}
-				document.querySelectorAll('.album').forEach(function(a){
-					a.addEventListener('click',function(e){e.preventDefault();open(a);});
+				document.addEventListener('click',function(e){
+					var a=e.target.closest&&e.target.closest('.album');
+					if(!a)return;
+					e.preventDefault();
+					var p=e.target.closest&&e.target.closest('.polaroid');
+					var i=p&&p.getAttribute('data-idx')!=null?parseInt(p.getAttribute('data-idx'),10):0;
+					open(a,isNaN(i)?0:i);
 				});
 				close.addEventListener('click',closeBox);
 				function nav(dir){return function(e){e.stopPropagation();show(idx+dir);};}

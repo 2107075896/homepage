@@ -64,7 +64,7 @@
 			min-height:100vh;
 			background:var(--bg);
 			color:var(--text);
-			font-family:"LXGW WenKai","PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+			font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","MiSans","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
 			background-image:
 				linear-gradient(var(--grid) 1px,transparent 1px),
 				linear-gradient(90deg,var(--grid) 1px,transparent 1px);
@@ -499,4 +499,351 @@
 			.stats-grid,.feature-grid,.project-grid,.skills{grid-template-columns:1fr;}
 			.notes-grid{columns:1;}
 			.friend-grid,.album-grid{grid-template-columns:1fr;}
+		}
+
+		/* ===== 手机端底部导航与触屏适配 ===== */
+		.m-nav{display:none;}
+		@media (max-width:640px){
+			/* 底部导航 */
+			.m-nav{
+				display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;
+				align-items:stretch;
+				background:var(--card);
+				border-top:1px solid var(--border);
+				padding-bottom:env(safe-area-inset-bottom,0px);
+				box-shadow:0 -8px 24px -12px rgba(0,0,0,.55);
+			}
+			.m-nav a{
+				flex:1 1 0;min-width:0;min-height:54px;
+				display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+				padding:7px 2px 8px;
+				color:var(--text-2);font-size:12px;line-height:1;
+				transition:color .18s ease,background-color .18s ease;
+				-webkit-tap-highlight-color:transparent;
+			}
+			.m-nav a svg{width:22px;height:22px;flex-shrink:0;}
+			.m-nav a.active{color:var(--accent);background:var(--accent-soft);}
+			.m-nav a:active{background:var(--accent-soft);}
+
+			/* 给底部导航让出空间 */
+			body{padding-bottom:calc(54px + env(safe-area-inset-bottom,0px));}
+			footer{padding-bottom:24px;}
+
+			/* 顶部不再需要为胶囊导航留 92px */
+			.board-wrap{padding:22px 16px 26px;}
+			.page-head h1{font-size:26px;}
+			.about-head{padding:26px 18px;}
+			.hero-text h1{font-size:32px;}
+			.music-stage{padding:26px 16px;}
+
+			/* 主题按钮上移到导航之上，避免被遮挡 */
+			.theme-toggle{right:14px;bottom:calc(54px + env(safe-area-inset-bottom,0px) + 14px);width:44px;height:44px;}
+
+			/* 触屏点击区放大到 44px */
+			.orb,.music-ctrl .orb,.info-links .orb{width:44px;height:44px;}
+			.music-ctrl{gap:12px;}
+			.cta{height:44px;}
+			.pager-btn{padding:11px 16px;min-height:44px;}
+			.lb-close{width:44px;height:44px;top:12px;right:12px;font-size:30px;display:flex;align-items:center;justify-content:center;}
+			.contact-chip{min-height:44px;}
+
+			/* 小字号统一提到 12px */
+			.p-tags span{font-size:12px;}
+			.album-badge .album-count{font-size:12px;}
+			.friend-count{font-size:12px;}
+			.clock-label{font-size:12px;}
+
+			/* 相册弹层：手机上箭头浮在大图上，图片吃满屏幕宽度 */
+			#lightbox{padding:0;gap:0;align-items:center;}
+			.lb-stage{max-width:100vw;max-height:100vh;gap:10px;padding:0 0 18px;}
+			#lbImg{max-width:100vw;max-height:80vh;padding:0;border-radius:0;box-shadow:none;background:transparent;}
+			#lbCap{font-size:13px;text-align:center;padding:0 56px;}
+			.lb-arrow{position:fixed;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:44px;
+				background:rgba(0,0,0,.45);border-color:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(4px);}
+			.lb-prev{left:8px;}
+			.lb-next{right:8px;}
+			.lb-close{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:6;
+				width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+				background:rgba(0,0,0,.45);border-radius:50%;font-size:26px;}
+		}
+
+		/* 手机横屏/窄高屏：底部导航更紧凑 */
+		@media (max-width:900px) and (max-height:480px){
+			.m-nav a{min-height:46px;padding:4px 2px 5px;}
+			.m-nav a svg{width:19px;height:19px;}
+		}
+
+		/* ============================================================
+		   手机端视觉 v2（NFC 扫码主场）。放在最末，覆盖以上手机块。
+		   设计取向：卡片统一 20px 圆角与一致留白；正文 14.5~15px；
+		   相册改成可直接看图的缩略图网格；底部导航加顶栏指示条。
+		   ============================================================ */
+		@media (max-width:640px){
+			:root{
+				--m-nav-h:58px;
+				--radius:20px;
+				--card:#101012;
+				--card-hover:#161719;
+			}
+			html[data-theme="light"]{
+				--card:#ffffff;
+				--card-hover:#ffffff;
+			}
+			html{-webkit-text-size-adjust:100%;}
+			body{
+				background-size:38px 38px;
+				-webkit-tap-highlight-color:transparent;
+				padding-bottom:calc(var(--m-nav-h) + env(safe-area-inset-bottom,0px) + 8px);
+			}
+			.board-wrap{padding:calc(14px + env(safe-area-inset-top,0px)) 14px 24px;}
+			.board{gap:13px;}
+
+			/* ---- 卡片统一 ---- */
+			.tile{
+				border-radius:20px;padding:18px;
+				border-color:rgba(255,255,255,.075);
+				box-shadow:0 12px 30px -22px rgba(0,0,0,.95);
+			}
+			html[data-theme="light"] .tile{border-color:rgba(0,0,0,.08);box-shadow:0 12px 30px -24px rgba(0,0,0,.35);}
+			.tile:hover{transform:none;background:var(--card);border-color:rgba(255,255,255,.075);}
+
+			/* ---- hero ---- */
+			.t-hero{padding:20px 18px 18px;}
+			.hero-star{font-size:150px;opacity:.05;top:54%;}
+			.hero-text{gap:10px;}
+			.hero-text h1{font-size:31px;line-height:1.16;letter-spacing:0;}
+			.hero-text p{font-size:14.5px;line-height:1.82;color:var(--text-2);}
+			.hero-actions{margin-top:8px;gap:9px;row-gap:9px;}
+			.hero-actions .orb{width:44px;height:44px;}
+			.hero-actions .cta{height:44px;padding:0 18px;font-size:14px;}
+
+			/* ---- 辉光管时钟：整体缩到 390 内 ---- */
+			.t-clock{padding:0;}
+			.now-bg{padding:16px 8px 14px;gap:9px;border-radius:20px;}
+			.clock-tubes{gap:6px;padding-bottom:11px;}
+			.clock-tubes::after{height:7px;}
+			.tube{width:34px;height:70px;border-radius:11px 11px 7px 7px;}
+			.tube-digit{font-size:26px;}
+			.tube-colon{width:10px;height:70px;gap:9px;}
+			.tube-colon i{width:5px;height:5px;}
+			.clock-label{font-size:12px;letter-spacing:2.5px;}
+
+			/* ---- 像素卡 ---- */
+			.t-pixel{min-height:150px;}
+			.pix-char{height:104px;}
+
+			/* ---- 照片墙：手机改横向两行，取消 60° 斜切 ---- */
+			.t-photos{min-height:186px;}
+			.photos-box{
+				min-height:150px;
+				mask-image:linear-gradient(180deg,transparent,#000 13%,#000 87%,transparent);
+				-webkit-mask-image:linear-gradient(180deg,transparent,#000 13%,#000 87%,transparent);
+			}
+			.photos-frame{transform:none;inset:-6px 0;}
+			.photo-row{gap:8px;animation-duration:30s;}
+			.photo-row.top{top:5%;}
+			.photo-row.bottom{top:53%;animation-duration:36s;}
+			.photo-row img{height:80px;width:106px;border-radius:10px;filter:brightness(.86);}
+			.photo-row img:hover{transform:none;filter:brightness(.86);}
+
+			/* ---- 标签云 ---- */
+			.tags{gap:8px;}
+			.tag{font-size:12.5px;padding:7px 12px;border-radius:9px;}
+
+			/* ---- 地球 ---- */
+			.t-earth{min-height:196px;}
+			.earth-box{min-height:168px;border-radius:14px;}
+			.earth-globe{width:58%;}
+
+			/* ---- 终端 ---- */
+			.term-box{gap:6px;}
+			.term-line{font-size:14px;}
+
+			/* ---- Blog / Notes 入口 ---- */
+			.t-stack{gap:13px;}
+			.t-stack .tile{min-height:106px;}
+			.entry .entry-title{font-size:19px;}
+			.blog-radar span{height:96px;width:96px;}
+
+			/* ---- 引用 ---- */
+			.quote-box p{font-size:16px;line-height:1.62;}
+			.quote-box .by{font-size:12.5px;}
+
+			/* ---- 音乐小卡 ---- */
+			.music-box{gap:12px;}
+			.music-main{gap:13px;}
+			.music-cover{width:84px;height:84px;border-radius:14px;}
+			.music-info h3{font-size:16.5px;}
+			.music-info .artist{font-size:12.5px;}
+			.music-ctrl{gap:10px;}
+			.music-ctrl .orb{width:44px;height:44px;}
+
+			/* ---- 在读 ---- */
+			.reading-box h3{font-size:18px;}
+			.t-reading{min-height:104px;}
+
+			/* ---- 信息条 ---- */
+			.t-info{height:auto;}
+			.info-box{flex-direction:row;justify-content:space-between;align-items:center;gap:12px;}
+			.info-box .copy{font-size:12.5px;}
+			.info-links{gap:8px;}
+			.info-links .orb{width:40px;height:40px;}
+
+			/* ---- 子页通用 ---- */
+			.page{max-width:100%;}
+			.page-head{gap:11px;margin-bottom:18px;}
+			.page-head h1{font-size:27px;}
+			.page-head p{font-size:14px;line-height:1.8;}
+			.search-box{max-width:none;}
+			.search-box input{padding:13px 16px 13px 42px;font-size:15px;border-radius:14px;}
+
+			/* ---- Blog 列表：改成卡片 ---- */
+			.post-list{gap:10px;}
+			.post{background:var(--card);border:1px solid rgba(255,255,255,.075);border-radius:18px;padding:16px;}
+			html[data-theme="light"] .post{border-color:rgba(0,0,0,.08);}
+			.post:hover{background:var(--card);border-color:rgba(255,255,255,.075);}
+			.post-meta{font-size:12.5px;margin-bottom:6px;}
+			.post h3{font-size:17.5px;line-height:1.45;margin-bottom:5px;}
+			.post p{
+				font-size:14px;line-height:1.72;
+				display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+			}
+			.post-tags span{font-size:12px;padding:5px 10px;}
+			.pager{margin-top:16px;gap:8px;}
+			.pager-btn{flex:1;justify-content:center;}
+			.tag-cloud{margin-top:18px;gap:8px;}
+
+			/* ---- Notes ---- */
+			.notes-grid{column-gap:0;}
+			.note{padding:16px;border-radius:18px;margin-bottom:11px;}
+			.note h3{font-size:15.5px;}
+			.note p{font-size:14px;line-height:1.75;}
+			.note-meta{margin-top:10px;font-size:12px;}
+
+			/* ---- Links ---- */
+			.friend-grid{gap:13px;}
+			.friend{border-radius:18px;}
+			.friend-shot{aspect-ratio:16/9;}
+			.friend-info{padding:14px 16px;gap:12px;}
+			.friend-avatar{width:42px;height:42px;font-size:16px;}
+			.friend-name-row{font-size:15px;}
+			.updates{margin-top:28px;}
+			.updates>h2{font-size:19px;margin-bottom:14px;}
+			.upd-item{padding:13px 0;}
+
+			/* ---- Photos：相册改成「标题 + 缩略图网格」，一眼能看到照片 ---- */
+			.album-grid{grid-template-columns:1fr;gap:26px;}
+			.album{background:none;border:0;border-radius:0;overflow:visible;}
+			.album:hover .polaroid{transform:none;}
+			.album-stack{display:grid;grid-template-columns:1fr 1fr;gap:9px;aspect-ratio:auto;}
+			.album-badge{
+				position:static;transform:none;grid-column:1/-1;order:-1;
+				justify-content:space-between;align-items:baseline;white-space:normal;
+				background:none;backdrop-filter:none;padding:0 2px 9px;border-radius:0;
+				border-bottom:1px solid rgba(255,255,255,.075);margin-bottom:3px;
+			}
+			html[data-theme="light"] .album-badge{border-bottom-color:rgba(0,0,0,.08);}
+			.album-badge .album-name{color:var(--text);font-size:17px;}
+			.album-badge .album-count{color:var(--text-3);font-size:12px;}
+			.polaroid{
+				position:static!important;left:auto!important;top:auto!important;
+				height:auto!important;width:auto!important;transform:none!important;
+			}
+			.polaroid figure{padding:5px;border-radius:5px;box-shadow:0 10px 22px -16px rgba(0,0,0,.9);}
+			.polaroid img{aspect-ratio:1/1;height:auto;border-radius:3px;}
+			#view-photos .album:after{
+				content:"轻点任意照片可全屏查看";
+				display:block;margin-top:10px;color:var(--text-3);font-size:12px;text-align:center;
+			}
+
+			/* ---- About ---- */
+			.about-head{padding:24px 16px;gap:12px;border-radius:20px;margin-bottom:24px;}
+			.about-avatar{width:72px;height:72px;font-size:24px;}
+			.about-head h1{font-size:30px;}
+			.about-head p{font-size:14px;line-height:1.8;}
+			.about-actions{gap:10px;}
+			.about-block{margin-bottom:26px;}
+			.about-block h2{font-size:17px;margin-bottom:12px;}
+			.about-p{font-size:14px;line-height:1.8;}
+			.contact-row{gap:8px;}
+			.contact-chip{font-size:13.5px;padding:10px 14px;border-radius:12px;}
+			.stats-grid{grid-template-columns:1fr 1fr;gap:10px;}
+			.stat{padding:15px 10px;border-radius:16px;}
+			.stat .num{font-size:20px;}
+			.stat .lbl{font-family:inherit;font-size:12px;letter-spacing:.4px;margin-top:4px;}
+			.tl-item{gap:12px;}
+			.tl-year{width:48px;font-size:13px;}
+			.tl-body{font-size:13.5px;line-height:1.72;}
+			.interest-list li{font-size:13.5px;line-height:1.75;padding-left:16px;}
+			.skill-head{font-size:12.5px;}
+			.feature,.project{padding:14px;border-radius:16px;}
+			.feature-sub,.p-desc{font-size:12.5px;}
+			.p-tags span{font-size:12px;}
+			.about-quote p{font-size:16px;}
+
+			/* ---- Music 单页 ---- */
+			.music-stage{padding:22px 16px;gap:16px;border-radius:20px;}
+			.music-stage-cover{width:172px;height:172px;border-radius:20px;}
+			.music-stage-info h1{font-size:22px;}
+			.music-stage-info .artist{font-size:13.5px;margin-top:4px;}
+			.music-stage-ctrl{gap:18px;}
+			.orb-big{width:60px!important;height:60px!important;}
+			.m-track-head{margin:22px 0 10px;font-size:14px;}
+			.m-track{padding:12px;gap:10px;}
+			.m-track .t-name{font-size:14.5px;}
+
+			/* ---- 底部导航：毛玻璃 + 选中顶部指示条 ---- */
+			.m-nav{
+				height:var(--m-nav-h);box-sizing:content-box;
+				background:var(--card);
+				backdrop-filter:blur(18px) saturate(1.3);
+				-webkit-backdrop-filter:blur(18px) saturate(1.3);
+				border-top:1px solid rgba(255,255,255,.075);
+				box-shadow:0 -12px 32px -20px rgba(0,0,0,.95);
+			}
+			html[data-theme="light"] .m-nav{
+				background:rgba(255,255,255,.9);
+				border-top-color:rgba(0,0,0,.08);
+				box-shadow:0 -12px 32px -22px rgba(0,0,0,.28);
+			}
+			.m-nav a{
+				position:relative;min-height:var(--m-nav-h);padding:8px 2px 7px;gap:4px;
+				font-size:12px;letter-spacing:.2px;color:var(--text-3);
+			}
+			.m-nav a svg{width:23px;height:23px;}
+			.m-nav a.active{background:none;color:var(--accent);}
+			.m-nav a.active::before{
+				content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+				width:22px;height:2px;border-radius:2px;background:var(--accent);
+			}
+			.m-nav a:active{background:var(--accent-soft);}
+
+			/* ---- 主题按钮 ---- */
+			.theme-toggle{
+				right:12px;bottom:calc(var(--m-nav-h) + env(safe-area-inset-bottom,0px) + 12px);
+				width:44px;height:44px;border-radius:14px;
+				background:rgba(18,18,20,.82);backdrop-filter:blur(10px);
+			}
+			html[data-theme="light"] .theme-toggle{background:rgba(255,255,255,.9);}
+
+			/* ---- 灯箱 ---- */
+			#lbCap{font-size:12.5px;letter-spacing:.3px;padding-bottom:8px;}
+			.lb-arrow{width:46px;height:46px;}
+
+			/* ---- 页脚 ---- */
+			footer{font-size:12.5px;padding:0 16px calc(14px + env(safe-area-inset-bottom,0px));}
+		}
+
+		/* 衬线字体兜底：原在线字体源（miaoda.feishu.cn/fonts）返回空内容已失效，
+		   这里按各端常见本地衬线排序，iPhone 走 Songti SC，安卓尽量走 Noto Serif CJK。 */
+		.hero-text h1,.page-head h1,.about-head h1,.post h3,.music-stage-info h1,
+		.album-badge .album-name,.updates>h2,.friend-name-row,.friend-avatar,.hero-star{
+			font-family:"Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;
+		}
+
+		/* 手机横屏：导航收窄到 48px */
+		@media (max-width:900px) and (max-height:480px){
+			:root{--m-nav-h:48px;}
+			.m-nav a{font-size:11px;gap:2px;padding:4px 2px;}
+			.m-nav a svg{width:20px;height:20px;}
 		}
