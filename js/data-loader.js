@@ -80,7 +80,7 @@
     var first = (albums || [])[0];
     if (first && first.shots) {
       shots.innerHTML = first.shots.slice(0, 3).map(function (s) {
-        return '<a href="#photos" aria-label="' + esc(first.name) + '"><img loading="lazy" decoding="async" src="' +
+        return '<a href="#photos" aria-label="' + esc(first.name) + '"><img decoding="async" src="' +
           s.src + '" alt="' + esc(first.name) + '"></a>';
       }).join('');
     }
