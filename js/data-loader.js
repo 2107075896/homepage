@@ -31,7 +31,8 @@
     var total = (albums || []).length;
     box.innerHTML = albums.map(function (a, ai) {
       var shots = a.shots.map(function (s, i) {
-        return '<div class="polaroid" data-idx="' + i + '" style="' + s.style + '"><figure><img loading="lazy" decoding="async" src="' +
+        var extra = i >= 6 ? ' is-extra' : (i >= 4 ? ' is-more' : '');
+        return '<div class="polaroid' + extra + '" data-idx="' + i + '" style="' + s.style + '"><figure><img loading="lazy" decoding="async" src="' +
           s.src + '" alt="' + esc(a.name) + ' 第 ' + (i + 1) + ' 张"></figure></div>';
       }).join('');
       return '<a class="album" href="javascript:void(0)" data-total="' + total + '" data-no="' + (ai + 1) + '"><div class="album-stack">' + shots +
