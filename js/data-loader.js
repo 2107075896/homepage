@@ -28,12 +28,13 @@
 
   /* ---------- 相册 ---------- */
   function renderAlbums(box, albums) {
-    box.innerHTML = albums.map(function (a) {
+    var total = (albums || []).length;
+    box.innerHTML = albums.map(function (a, ai) {
       var shots = a.shots.map(function (s, i) {
         return '<div class="polaroid" data-idx="' + i + '" style="' + s.style + '"><figure><img loading="lazy" decoding="async" src="' +
           s.src + '" alt="' + esc(a.name) + ' 第 ' + (i + 1) + ' 张"></figure></div>';
       }).join('');
-      return '<a class="album" href="javascript:void(0)"><div class="album-stack">' + shots +
+      return '<a class="album" href="javascript:void(0)" data-total="' + total + '" data-no="' + (ai + 1) + '"><div class="album-stack">' + shots +
         '<div class="album-badge"><span class="album-name">' + esc(a.name) +
         '</span><span class="album-count">' + esc(a.count) + '</span></div></div></a>';
     }).join('');

@@ -26,17 +26,27 @@
 			--loader-scan:#ff8282;
 			--loader-scan-soft:#ff828291;
 		}
-		/* 首屏开机动画 */
-		.boot{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .1s ease,visibility .1s;}
+		/* 首屏开机动画（电脑端与手机端共用同一套） */
+		.boot{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .42s ease,visibility .42s;}
 		.boot.done{opacity:0;visibility:hidden;}
 		.boot.done, .boot.done *{animation:none !important;}
-		.boot-mark{position:relative;display:inline-flex;align-items:center;gap:.03em;color:var(--hero-ink);}
-		.boot-mark .sig-char svg{height:clamp(110px,26vw,300px);width:auto;max-width:88vw;display:block;}
+		.boot-mark{position:relative;display:inline-flex;align-items:center;gap:.03em;color:var(--hero-ink);
+			animation:bootIn .55s cubic-bezier(.22,.9,.3,1) both;}
+		.boot-mark .sig-char svg{height:clamp(96px,22vw,240px);width:auto;max-width:88vw;display:block;}
 		.boot-mark .sig-char{animation:sigIn .04s ease;}
 		.boot-mark:before,.boot-mark:after{content:"";background-color:var(--loader-scan);will-change:top;border-radius:4px;width:100%;height:5px;animation:loader-scan 2s ease-in-out infinite;position:absolute;top:0;left:0;}
 		.boot-mark:before{z-index:1;opacity:.9;}
 		.boot-mark:after{z-index:0;background-color:var(--loader-scan-soft);filter:blur(10px);height:6px;}
+		@keyframes bootIn{from{opacity:0;transform:translateY(14px) scale(.97);}to{opacity:1;transform:none;}}
 		@keyframes loader-scan{0%,50%{top:0;}25%,75%{top:calc(100% - 5px);}}
+		.boot-bar{width:min(160px,46vw);height:2px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;animation:bootIn .55s .12s cubic-bezier(.22,.9,.3,1) both;}
+		html[data-theme="light"] .boot-bar{background:rgba(0,0,0,.1);}
+		.boot-bar i{display:block;height:100%;width:38%;border-radius:2px;background:var(--accent);animation:bootBar 1.15s cubic-bezier(.55,.1,.45,.9) infinite;}
+		@keyframes bootBar{0%{transform:translateX(-105%);}100%{transform:translateX(275%);}}
+		@media (prefers-reduced-motion: reduce){
+			.boot-mark,.boot-bar{animation:none;}
+			.boot-bar i{animation:none;width:100%;}
+		}
 		html[data-theme="light"]{
 			--bg:#f5f6f8;
 			--grid:rgba(0,0,0,.06);
@@ -738,17 +748,19 @@
 			.updates>h2{font-size:19px;margin-bottom:14px;}
 			.upd-item{padding:13px 0;}
 
-			/* ---- Photos：一本相册一屏，往下翻才揭晓下一本 ---- */
+			/* ---- Photos：一本相册正好一屏，往下翻才揭晓下一本 ---- */
 			html.photos-mode{scroll-snap-type:y mandatory;}
 			html.photos-mode::-webkit-scrollbar{width:0;height:0;}
+			#view-photos .page-head{display:none;}
 			.album-grid{display:block;counter-reset:alb;}
 			.album{
 				background:none;border:0;border-radius:0;overflow:visible;
 				counter-increment:alb;
-				min-height:calc(100dvh - var(--m-nav-h) - var(--m-safe-top) - 26px);
+				min-height:calc(100dvh - var(--m-nav-h) - var(--m-safe-top) - 44px);
 				display:flex;flex-direction:column;justify-content:center;
-				padding:6px 0 26px;
+				padding:10px 0 14px;
 				scroll-snap-align:start;scroll-snap-stop:always;
+				scroll-margin-top:calc(var(--m-safe-top) + 4px);
 			}
 			.album:hover .polaroid{transform:none;}
 			.album-stack{
@@ -777,8 +789,11 @@
 			.polaroid img{aspect-ratio:1/1;height:auto;border-radius:3px;}
 			.album-stack .polaroid:first-child img{aspect-ratio:4/3;}
 			#view-photos .album:after{
-				content:"第 " counter(alb) " 本 · 轻点照片看大图";
+				content:counter(alb) " / " attr(data-total) "　轻点照片看大图";
 				display:block;margin-top:12px;color:var(--text-3);font-size:12px;text-align:center;
+			}
+			#view-photos .album:not(:last-child):after{
+				content:counter(alb) " / " attr(data-total) "　继续往下滑，看下一本 ↓";
 			}
 
 			/* ---- About ---- */

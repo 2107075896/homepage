@@ -10,12 +10,18 @@
 				bootEl.style.setProperty('visibility','hidden','important');
 			}
 			var bootClosed=false;
-			function closeBoot(){if(bootClosed)return;bootClosed=true;hideBoot();}
-			function armBoot(){setTimeout(closeBoot,200);}
-			if(document.readyState==='complete'||document.readyState==='interactive'){armBoot();}
-			else{document.addEventListener('DOMContentLoaded',armBoot);}
-			window.addEventListener('load',closeBoot);
-			setTimeout(closeBoot,1000);
+			var bootStart=Date.now();
+			// 首屏动画至少停留 900ms（否则只是一帧闪白），最多 2600ms 兜底
+			function closeBoot(){
+				if(bootClosed)return;
+				bootClosed=true;
+				var wait=Math.max(0,900-(Date.now()-bootStart));
+				setTimeout(hideBoot,wait);
+			}
+			document.addEventListener('content-ready',closeBoot);
+			if(document.readyState==='complete'){closeBoot();}
+			else{window.addEventListener('load',closeBoot);document.addEventListener('DOMContentLoaded',closeBoot);}
+			setTimeout(closeBoot,2600);
 			var saved=localStorage.getItem("zgm-theme");
 			if(saved){root.dataset.theme=saved;}
 			document.getElementById("themeToggle").addEventListener("click",function(){
