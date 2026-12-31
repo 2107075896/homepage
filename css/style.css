@@ -421,13 +421,14 @@
 
 		/* ===== Photos 专辑 ===== */
 		.album-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
-		.album{display:block;border:1px solid var(--border);border-radius:16px;background:var(--card);overflow:hidden;}
-		.album-stack{position:relative;aspect-ratio:4/3;}
+		.album{position:relative;display:block;border:1px solid var(--border);border-radius:16px;background:var(--card);overflow:hidden;}
+		.album-stack{display:none;}
+		.album-track{position:relative;aspect-ratio:4/3;overflow:hidden;}
 		.polaroid{position:absolute;height:52%;transition:transform .5s ease;}
 		.album:hover .polaroid{transform:scale(1.03) rotate(0);}
 		.polaroid figure{height:100%;width:100%;border-radius:3px;background:#fff;padding:6px;box-shadow:0 8px 22px -8px rgba(0,0,0,.45);}
 		.polaroid img{height:100%;width:100%;border-radius:2px;object-fit:cover;}
-		.p-top,.p-hint,.p-wm{display:none;}
+		.p-top,.p-hint,.p-wm,.chapter,.album-head,.album-foot{display:none;}
 		.album-badge{position:absolute;left:50%;top:50%;z-index:10;transform:translate(-50%,-50%);display:flex;align-items:baseline;gap:8px;white-space:nowrap;border-radius:999px;background:rgba(0,0,0,.45);padding:6px 16px;backdrop-filter:blur(6px);}
 		.album-badge .album-name{font-family:"Noto Serif SC",serif;font-size:16px;font-weight:700;color:#fff;}
 		.album-badge .album-count{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;color:rgba(255,255,255,.7);}
@@ -758,76 +759,61 @@
 			#view-photos{padding-left:0;padding-right:0;}
 			html.photos-mode .board-wrap{padding-left:0;padding-right:0;}
 			.album-grid{display:block;}
-			.album{background:none;border:0;border-radius:0;overflow:visible;min-height:0;padding:0;height:auto!important;}
-			.album:hover .polaroid{transform:none;}
-			.album-stack{display:flex;flex-direction:column;gap:0;min-height:0;aspect-ratio:auto!important;height:auto!important;}
-			.album-badge{display:none;}
-			.polaroid{
-				position:relative!important;left:auto!important;top:auto!important;
-				height:auto!important;width:auto!important;transform:none!important;
+			/* 一个系列一屏：系列内左右滑，系列之间上下滑 */
+			.album{
+				display:flex;flex-direction:column;
+				height:calc(100dvh - var(--m-nav-h) - var(--m-safe-top) - 44px);
 				min-height:calc(100dvh - var(--m-nav-h) - var(--m-safe-top) - 44px);
-				display:flex;flex-direction:column;align-items:center;justify-content:center;
-				padding:8px 0 12px;overflow:hidden;background:#000;
+				padding:0;background:none;border:0;border-radius:0;overflow:hidden;
 				scroll-snap-align:start;scroll-snap-stop:always;
 				scroll-margin-top:calc(var(--m-safe-top) + 4px);
 			}
-			html[data-theme="light"] .polaroid{background:#f4f4f2;color:#101012;}
-			/* 暗角 + 极淡底图，只做氛围，不抢照片 */
+			.album-stack,.album-badge{display:none!important;}
+			.album-head{display:block!important;padding:14px 24px 0;flex:0 0 auto;text-align:left;}
+			.ch-no{
+				display:block;font-family:ui-monospace,Menlo,Consolas,monospace;
+				font-size:10.5px;letter-spacing:.3em;color:rgba(255,255,255,.34);
+			}
+			html[data-theme="light"] .ch-no{color:rgba(16,16,18,.35);}
+			.ch-name{
+				margin:7px 0 0;font-weight:600;
+				font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;
+				font-size:clamp(30px,10vw,42px);line-height:1.08;letter-spacing:.08em;color:#fff;
+			}
+			html[data-theme="light"] .ch-name{color:#141416;}
+			/* 横向照片轨：一次一张，左右吸附翻页 */
+			.album-track{
+				position:relative;aspect-ratio:auto!important;
+				flex:1 1 auto;min-height:0;display:flex;
+				overflow-x:auto;overflow-y:hidden;
+				scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+				scrollbar-width:none;-ms-overflow-style:none;
+			}
+			.album-track::-webkit-scrollbar{display:none;width:0;height:0;}
+			.polaroid{
+				position:relative!important;left:auto!important;top:auto!important;transform:none!important;
+				flex:0 0 100%;width:100%!important;height:100%;
+				display:flex;align-items:center;justify-content:center;
+				padding:12px 0 6px;overflow:hidden;background:#000;
+				scroll-snap-align:center;scroll-snap-stop:always;
+			}
+			html[data-theme="light"] .polaroid{background:#f4f4f2;}
+			/* 暗角 + 极淡同图底光，只做氛围 */
 			.polaroid::before{
 				content:"";position:absolute;inset:0;z-index:0;
 				background:
-					radial-gradient(120% 90% at 50% 42%, rgba(0,0,0,0) 42%, rgba(0,0,0,.72) 100%),
+					radial-gradient(120% 90% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,.7) 100%),
 					var(--pbg) center/cover no-repeat;
-				opacity:.22;
+				opacity:.2;
 			}
 			html[data-theme="light"] .polaroid::before{
-				background:radial-gradient(120% 90% at 50% 42%, rgba(255,255,255,0) 45%, rgba(180,178,170,.35) 100%);
+				background:radial-gradient(120% 90% at 50% 45%, rgba(255,255,255,0) 45%, rgba(180,178,170,.3) 100%);
 				opacity:1;
 			}
-			/* 背景大号相册编号（装饰） */
-			.p-wm{
-				position:absolute;z-index:0;top:calc(var(--m-safe-top) - 18px);right:6px;
-				font:700 118px/1 "Noto Serif SC","Songti SC",serif;
-				color:rgba(255,255,255,.045);letter-spacing:-.04em;pointer-events:none;
-			}
-			html[data-theme="light"] .p-wm{color:rgba(16,16,18,.055);}
-			/* 主题标签：每本第一张放大，其余收小 */
-			.p-top{
-				position:relative;z-index:2;
-				width:calc(100% - 40px);display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
-				padding:0 0 12px;margin-bottom:12px;
-				border-bottom:1px solid rgba(255,255,255,.14);
-			}
-			html[data-theme="light"] .p-top{border-bottom-color:rgba(0,0,0,.12);}
-			.p-album{
-				font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;
-				font-size:19px;letter-spacing:.14em;color:rgba(255,255,255,.9);
-			}
-			html[data-theme="light"] .p-album{color:#141416;}
-			.p-first .p-album{font-size:31px;letter-spacing:.1em;line-height:1.1;animation:albumIn .55s ease both;}
-			/* 同一本里除第一张外不再重复主题名，只留页码 */
-			.polaroid:not(.p-first) .p-album{display:none;}
-			.polaroid:not(.p-first) .p-top{
-				justify-content:flex-end;padding-bottom:9px;margin-bottom:12px;
-				border-bottom-color:rgba(255,255,255,.07);
-			}
-			html[data-theme="light"] .polaroid:not(.p-first) .p-top{border-bottom-color:rgba(0,0,0,.07);}
-			.p-no{
-				font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;
-				color:rgba(255,255,255,.42);padding-bottom:3px;white-space:nowrap;
-			}
-			html[data-theme="light"] .p-no{color:rgba(16,16,18,.42);}
-			.p-no i{font-style:normal;opacity:.5;margin:0 1px;}
-			.p-first:before{
-				content:"";position:absolute;left:20px;top:calc(var(--m-safe-top) + 6px);
-				width:1px;height:26px;background:rgba(255,255,255,.5);
-			}
-			@keyframes albumIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
 			/* 相框：深色卡纸 + 双层细边 */
 			.polaroid figure{
 				position:relative;z-index:2;
-				flex:0 0 auto;
-				width:calc(100% - 28px);padding:8px;border-radius:2px;
+				width:calc(100% - 24px);max-height:100%;padding:8px;border-radius:2px;
 				background:linear-gradient(180deg,#151516,#0b0b0c);
 				box-shadow:
 					0 0 0 1px rgba(255,255,255,.16),
@@ -840,24 +826,34 @@
 				box-shadow:0 0 0 1px rgba(0,0,0,.14),0 26px 50px -30px rgba(0,0,0,.35);
 			}
 			.polaroid img{
-				width:100%;height:auto;aspect-ratio:auto;
-				max-height:calc(100dvh - var(--m-nav-h) - var(--m-safe-top) - 250px);
+				width:100%;height:auto;aspect-ratio:auto;max-height:100%;
 				object-fit:contain;border-radius:0;
 			}
-			/* 底部提示 + 箭头 */
-			.p-hint{
-				position:relative;z-index:2;
-				display:flex;align-items:center;gap:7px;
-				padding:16px 0 0;color:rgba(255,255,255,.42);
-				font-size:11px;letter-spacing:.16em;
+			/* 底部：页码 + 圆点 + 下滑换系列提示 */
+			.album-foot{
+				flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+				padding:8px 24px 16px;
 			}
-			html[data-theme="light"] .p-hint{color:rgba(16,16,18,.45);}
-			.p-hint .p-chev{font-size:12px;animation:chevBob 1.6s ease-in-out infinite;}
-			.p-last .p-hint{visibility:hidden;}
-			@keyframes chevBob{0%,100%{transform:translateY(-2px);opacity:.5;}50%{transform:translateY(2px);opacity:1;}}
-			@media (prefers-reduced-motion:reduce){
-				.p-first .p-album,.p-hint .p-chev{animation:none;}
+			.p-no{
+				font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;
+				color:rgba(255,255,255,.42);white-space:nowrap;
 			}
+			html[data-theme="light"] .p-no{color:rgba(16,16,18,.45);}
+			.p-no b{font-weight:600;color:rgba(255,255,255,.8);}
+			html[data-theme="light"] .p-no b{color:#141416;}
+			.dots{display:flex;align-items:center;gap:6px;flex:0 0 auto;}
+			.dots b{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.2);transition:background .2s,transform .2s;}
+			html[data-theme="light"] .dots b{background:rgba(16,16,18,.2);}
+			.dots b.on{background:rgba(255,255,255,.9);transform:scale(1.3);}
+			html[data-theme="light"] .dots b.on{background:#141416;}
+			.sw-hint{
+				display:flex;align-items:center;gap:5px;overflow:hidden;text-overflow:ellipsis;
+				font-size:10.5px;letter-spacing:.14em;color:rgba(255,255,255,.32);white-space:nowrap;
+			}
+			html[data-theme="light"] .sw-hint{color:rgba(16,16,18,.35);}
+			.sw-hint .p-chev{font-size:11px;animation:chevBob 1.7s ease-in-out infinite;}
+			@keyframes chevBob{0%,100%{transform:translateY(-2px);opacity:.45;}50%{transform:translateY(2px);opacity:1;}}
+			@media (prefers-reduced-motion:reduce){.sw-hint .p-chev{animation:none;}}
 
 			/* ---- About ---- */
 			.about-head{padding:24px 16px;gap:12px;border-radius:20px;margin-bottom:24px;}

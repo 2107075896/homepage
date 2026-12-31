@@ -33,26 +33,29 @@
     box.innerHTML = albums.map(function (a, ai) {
       var n = a.shots.length;
       var next = albums[ai + 1];
-      var shots = a.shots.map(function (s, i) {
-        var cls = 'polaroid' + (i === 0 ? ' p-first' : '') + (ai === total - 1 && i === n - 1 ? ' p-last' : '');
-        var isAlbumEnd = (i === n - 1);
-        var hint = isAlbumEnd
-          ? (next ? '下一主题 · ' + esc(next.name) : '相册到底了')
-          : '往下滑 · 下一张';
+      // 系列内：左右滑，一次一张
+      var slides = a.shots.map(function (s, i) {
         var bg = new URL(s.src, document.baseURI).href;
-        return '<div class="' + cls + '" data-idx="' + i + '" data-album="' + esc(a.name) + '" style="' + s.style + ';--pbg:url(&quot;' + bg + '&quot;)">' +
-          '<span class="p-wm">' + pad2(ai + 1) + '</span>' +
-          '<div class="p-top">' +
-            '<span class="p-album">' + esc(a.name) + '</span>' +
-            '<span class="p-no">' + pad2(i + 1) + ' <i>/</i> ' + pad2(n) + '</span>' +
-          '</div>' +
+        return '<div class="polaroid" data-idx="' + i + '" data-album="' + esc(a.name) + '" style="' + s.style + ';--pbg:url(&quot;' + bg + '&quot;)">' +
           '<figure><img decoding="async" src="' + s.src + '" alt="' + esc(a.name) + ' 第 ' + (i + 1) + ' 张"></figure>' +
-          '<div class="p-hint">' + hint + '<span class="p-chev">↓</span></div>' +
           '</div>';
       }).join('');
-      return '<a class="album" href="javascript:void(0)" data-total="' + total + '" data-no="' + (ai + 1) + '"><div class="album-stack">' + shots +
-        '<div class="album-badge"><span class="album-name">' + esc(a.name) +
-        '</span><span class="album-count">' + esc(a.count) + '</span></div></div></a>';
+      var dots = a.shots.map(function (s, i) {
+        return '<b' + (i === 0 ? ' class="on"' : '') + '></b>';
+      }).join('');
+      var swHint = next ? '往下滑 · 下一系列 ' + esc(next.name) : '最后一本';
+      return '<a class="album" href="javascript:void(0)" data-total="' + total + '" data-no="' + (ai + 1) + '">' +
+        '<div class="album-head"><span class="ch-no">' + pad2(ai + 1) + ' / ' + pad2(total) + '</span>' +
+          '<h2 class="ch-name">' + esc(a.name) + '</h2></div>' +
+        '<div class="album-track">' + slides + '</div>' +
+        '<div class="album-foot">' +
+          '<span class="p-no"><b>01</b> / ' + pad2(n) + '</span>' +
+          '<span class="dots">' + dots + '</span>' +
+          '<span class="sw-hint">' + swHint + '<span class="p-chev">↓</span></span>' +
+        '</div>' +
+        '<div class="album-stack"><div class="album-badge"><span class="album-name">' + esc(a.name) +
+        '</span><span class="album-count">' + esc(a.count) + '</span></div></div>' +
+        '</a>';
     }).join('');
   }
 

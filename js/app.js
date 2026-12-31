@@ -269,6 +269,8 @@
 					var a=e.target.closest&&e.target.closest('.album');
 					if(!a)return;
 					e.preventDefault();
+					// 系列标题/底部条只是版面，点它不打开灯箱
+					if(e.target.closest&&e.target.closest('.chapter,.album-head,.album-foot'))return;
 					var p=e.target.closest&&e.target.closest('.polaroid');
 					var i=p&&p.getAttribute('data-idx')!=null?parseInt(p.getAttribute('data-idx'),10):0;
 					open(a,isNaN(i)?0:i);
@@ -298,6 +300,30 @@
 					if(e.key==='Escape')closeBox();
 					else if(e.key==='ArrowLeft')show(idx-1);
 					else if(e.key==='ArrowRight')show(idx+1);
+				});
+			})();
+
+			// 系列内横向翻页：滑动后同步页码与圆点（scroll 不冒泡，用捕获阶段）
+			(function(){
+				function pad2(x){return (x<10?'0':'')+x;}
+				function syncTrack(t){
+					var w=t.clientWidth||1;
+					var total=t.children.length;
+					if(!total)return;
+					var i=Math.max(0,Math.min(Math.round(t.scrollLeft/w),total-1));
+					var album=t.closest('.album');
+					if(!album)return;
+					var no=album.querySelector('.p-no');
+					if(no)no.innerHTML='<b>'+pad2(i+1)+'</b> / '+pad2(total);
+					var dots=album.querySelectorAll('.dots b');
+					for(var k=0;k<dots.length;k++)dots[k].classList.toggle('on',k===i);
+				}
+				document.addEventListener('scroll',function(e){
+					var t=e.target;
+					if(t&&t.classList&&t.classList.contains('album-track'))syncTrack(t);
+				},true);
+				window.addEventListener('resize',function(){
+					document.querySelectorAll('.album-track').forEach(syncTrack);
 				});
 			})();
 		})();
