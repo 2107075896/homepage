@@ -30,10 +30,14 @@
   function renderAlbums(box, albums) {
     var total = (albums || []).length;
     box.innerHTML = albums.map(function (a, ai) {
+      var n = a.shots.length;
       var shots = a.shots.map(function (s, i) {
-        var extra = i >= 6 ? ' is-extra' : (i >= 4 ? ' is-more' : '');
-        return '<div class="polaroid' + extra + '" data-idx="' + i + '" style="' + s.style + '"><figure><img loading="lazy" decoding="async" src="' +
-          s.src + '" alt="' + esc(a.name) + ' 第 ' + (i + 1) + ' 张"></figure></div>';
+        var isLast = (ai === total - 1 && i === n - 1) ? ' p-last' : '';
+        var bg = new URL(s.src, document.baseURI).href;
+        return '<div class="polaroid' + isLast + '" data-idx="' + i + '" style="' + s.style + ';--pbg:url(&quot;' + bg + '&quot;)">' +
+          '<figure><img decoding="async" src="' + s.src + '" alt="' + esc(a.name) + ' 第 ' + (i + 1) + ' 张"></figure>' +
+          '<figcaption class="p-cap"><b>' + esc(a.name) + '</b><span>' + (i + 1) + ' / ' + n + '</span></figcaption>' +
+          '</div>';
       }).join('');
       return '<a class="album" href="javascript:void(0)" data-total="' + total + '" data-no="' + (ai + 1) + '"><div class="album-stack">' + shots +
         '<div class="album-badge"><span class="album-name">' + esc(a.name) +
