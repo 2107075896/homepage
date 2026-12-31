@@ -946,3 +946,10 @@
 			.m-nav a{font-size:11px;gap:2px;padding:4px 2px;}
 			.m-nav a svg{width:20px;height:20px;}
 		}
+
+		/* ============================================================
+		   hidden 属性优先级修正：
+		   作者样式里的 display:flex/grid 会盖掉浏览器默认的 [hidden]{display:none}，
+		   导致切页后旧视图仍占高度、把新视图挤到屏幕下方。放在最末统一兜底。
+		   ============================================================ */
+		[hidden]{display:none!important;}
