@@ -90,11 +90,15 @@
 				document.querySelectorAll("[data-nav]").forEach(function(x){
 					x.classList.toggle("active",x.getAttribute("data-nav")===name);
 				});
+				// 浏览器原生的 hash 锚点滚动会在 hashchange 之后才执行，
+				// 这里补一次滚动，保证每次切页都从顶部开始
+				requestAnimationFrame(function(){window.scrollTo(0,0);});
+				setTimeout(function(){window.scrollTo(0,0);},60);
 			}
 			window.addEventListener("hashchange",route);
 			route();
 			document.querySelectorAll("[data-goto]").forEach(function(el){
-				el.addEventListener("click",function(){ location.hash=el.getAttribute("data-goto"); });
+				el.addEventListener("click",function(e){ e.preventDefault(); location.hash=el.getAttribute("data-goto"); });
 			});
 
 			// 卡片拖拽重排：交换两张卡片所在网格格
