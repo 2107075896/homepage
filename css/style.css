@@ -845,36 +845,45 @@
 		   手机端首页一屏化：首页不再靠下滑堆料，一屏看完「我是谁 + 去哪」，
 		   其余内容全部走底部导航切页。桌面端不受影响（.m-quick 默认隐藏）。
 		   ============================================================ */
-		.m-quick{display:none;}
+		.m-quick,.m-recent{display:none;}
 
 		@media (max-width:640px){
 			:root{--m-page-gap:46px;}
 
 			/* 首页撑满一屏：视口 − 底部导航 − 安全区 − 上下留白 */
 			#view-home{
-				display:flex;
+				display:flex;flex-direction:column;
 				height:calc(100vh - var(--m-nav-h) - var(--m-page-gap));
 				height:calc(100dvh - var(--m-nav-h) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--m-page-gap));
 				min-height:480px;
 			}
 			#view-home .board{
 				flex:1 1 auto;display:flex;flex-direction:column;gap:11px;
-				height:100%;min-height:0;
+				width:100%;height:100%;min-height:0;min-width:0;
 			}
-			/* 手机上除了 hero / 时钟 / 快捷入口，其余卡片全部收起 */
+			/* 手机上除了 hero / 时钟 / 快捷入口 / 最近，其余卡片全部收起 */
 			#view-home .board > *{display:none!important;}
-			#view-home .board > .t-hero{display:flex!important;flex:1 1 auto;min-height:0;overflow:hidden;}
+			#view-home .board > .t-hero{display:flex!important;flex:0 0 auto;}
 			#view-home .board > .t-clock{display:flex!important;flex:0 0 auto;}
 			#view-home .board > .m-quick{display:grid!important;flex:0 0 auto;grid-template-columns:1fr 1fr;gap:10px;}
+			#view-home .board > .m-recent{display:flex!important;flex:1 1 auto;min-height:118px;}
 
-			/* hero 在一屏里重新分工：标题靠上、简介吃剩余、按钮沉底 */
-			#view-home .hero-text{gap:10px;height:100%;}
+			/* hero：内容自然撑开，按钮紧跟简介，不再留大空隙 */
+			#view-home .hero-text{gap:11px;height:auto;}
 			#view-home .hero-text h1{font-size:29px;line-height:1.14;}
 			#view-home .hero-text p{
-				font-size:14px;line-height:1.76;flex:0 1 auto;
-				display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+				font-size:14px;line-height:1.76;
+				display:block;overflow:visible;
 			}
-			#view-home .hero-actions{margin-top:auto;gap:9px;}
+			#view-home .hero-actions{margin-top:2px;gap:9px;}
+
+			/* 时钟卡改成一条紧凑状态条：数字居中，标签跟在右侧 */
+			#view-home .now-bg{
+				flex-direction:row;align-items:center;justify-content:center;gap:14px;
+				padding:12px 14px;
+			}
+			#view-home .clock-tubes{padding-bottom:9px;gap:5px;}
+			#view-home .clock-label{white-space:nowrap;letter-spacing:2px;}
 
 			/* 首页不留页脚，保证严格一屏 */
 			body.is-home footer{display:none;}
@@ -897,6 +906,22 @@
 			.m-quick .q-txt{display:flex;flex-direction:column;gap:3px;min-width:0;}
 			.m-quick .q-txt b{font-size:14.5px;font-weight:600;line-height:1.2;color:var(--text);}
 			.m-quick .q-txt i{font-size:12px;font-style:normal;color:var(--text-3);line-height:1.2;}
+
+			/* 「最近」块：一条最新博客 + 三张照片，吃掉首页剩余高度 */
+			.m-recent{flex-direction:column;justify-content:center;gap:10px;min-width:0;}
+			.m-recent .r-shots{flex:1 1 auto;max-height:200px;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+			.m-recent .r-head{display:flex;justify-content:space-between;align-items:baseline;flex:0 0 auto;}
+			.m-recent .r-head span{font-size:12px;letter-spacing:1.5px;color:var(--text-3);}
+			.m-recent .r-head a{font-size:12px;color:var(--text-3);}
+			.m-recent .r-post{display:flex;align-items:baseline;gap:8px;min-width:0;flex:0 0 auto;}
+			.m-recent .r-date{flex-shrink:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--text-3);}
+			.m-recent .r-title{
+				font-size:15px;font-weight:600;color:var(--text);line-height:1.4;
+				overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+			}
+
+			.m-recent .r-shots a{display:block;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.04);}
+			.m-recent .r-shots img{display:block;width:100%;height:100%;object-fit:cover;}
 		}
 
 		/* 矮屏手机：收起时钟卡，简介少一行，保证首页仍是一屏 */
