@@ -805,6 +805,13 @@
 			}
 			html[data-theme="light"] .p-album{color:#141416;}
 			.p-first .p-album{font-size:31px;letter-spacing:.1em;line-height:1.1;animation:albumIn .55s ease both;}
+			/* 同一本里除第一张外不再重复主题名，只留页码 */
+			.polaroid:not(.p-first) .p-album{display:none;}
+			.polaroid:not(.p-first) .p-top{
+				justify-content:flex-end;padding-bottom:9px;margin-bottom:12px;
+				border-bottom-color:rgba(255,255,255,.07);
+			}
+			html[data-theme="light"] .polaroid:not(.p-first) .p-top{border-bottom-color:rgba(0,0,0,.07);}
 			.p-no{
 				font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;
 				color:rgba(255,255,255,.42);padding-bottom:3px;white-space:nowrap;
