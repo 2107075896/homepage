@@ -27,16 +27,27 @@
   }
 
   /* ---------- 相册 ---------- */
+  function pad2(x) { return (x < 10 ? '0' : '') + x; }
   function renderAlbums(box, albums) {
     var total = (albums || []).length;
     box.innerHTML = albums.map(function (a, ai) {
       var n = a.shots.length;
+      var next = albums[ai + 1];
       var shots = a.shots.map(function (s, i) {
-        var isLast = (ai === total - 1 && i === n - 1) ? ' p-last' : '';
+        var cls = 'polaroid' + (i === 0 ? ' p-first' : '') + (ai === total - 1 && i === n - 1 ? ' p-last' : '');
+        var isAlbumEnd = (i === n - 1);
+        var hint = isAlbumEnd
+          ? (next ? '下一主题 · ' + esc(next.name) : '相册到底了')
+          : '往下滑 · 下一张';
         var bg = new URL(s.src, document.baseURI).href;
-        return '<div class="polaroid' + isLast + '" data-idx="' + i + '" style="' + s.style + ';--pbg:url(&quot;' + bg + '&quot;)">' +
+        return '<div class="' + cls + '" data-idx="' + i + '" data-album="' + esc(a.name) + '" style="' + s.style + ';--pbg:url(&quot;' + bg + '&quot;)">' +
+          '<span class="p-wm">' + pad2(ai + 1) + '</span>' +
+          '<div class="p-top">' +
+            '<span class="p-album">' + esc(a.name) + '</span>' +
+            '<span class="p-no">' + pad2(i + 1) + ' <i>/</i> ' + pad2(n) + '</span>' +
+          '</div>' +
           '<figure><img decoding="async" src="' + s.src + '" alt="' + esc(a.name) + ' 第 ' + (i + 1) + ' 张"></figure>' +
-          '<figcaption class="p-cap"><b>' + esc(a.name) + '</b><span>' + (i + 1) + ' / ' + n + '</span></figcaption>' +
+          '<div class="p-hint">' + hint + '<span class="p-chev">↓</span></div>' +
           '</div>';
       }).join('');
       return '<a class="album" href="javascript:void(0)" data-total="' + total + '" data-no="' + (ai + 1) + '"><div class="album-stack">' + shots +
