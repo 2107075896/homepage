@@ -86,6 +86,7 @@
 				var h=(location.hash||"").slice(1);
 				var name=VIEWS[h]?h:"home";
 				showView(name);
+				document.body.classList.toggle("is-home",name==="home");
 				document.querySelectorAll("[data-nav]").forEach(function(x){
 					x.classList.toggle("active",x.getAttribute("data-nav")===name);
 				});
