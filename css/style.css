@@ -594,6 +594,9 @@
 				--card-hover:#ffffff;
 			}
 			html{-webkit-text-size-adjust:100%;}
+			/* 手机上隐去滚动条：靠滑动翻页，不要那根明显的条 */
+			html,body{scrollbar-width:none;-ms-overflow-style:none;}
+			html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0;}
 			body{
 				background-size:38px 38px;
 				-webkit-tap-highlight-color:transparent;
@@ -626,9 +629,9 @@
 			.now-bg{padding:16px 8px 14px;gap:9px;border-radius:20px;}
 			.clock-tubes{gap:6px;padding-bottom:11px;}
 			.clock-tubes::after{height:7px;}
-			.tube{width:34px;height:70px;border-radius:11px 11px 7px 7px;}
-			.tube-digit{font-size:26px;}
-			.tube-colon{width:10px;height:70px;gap:9px;}
+			.tube{width:38px;height:78px;border-radius:12px 12px 8px 8px;}
+			.tube-digit{font-size:29px;}
+			.tube-colon{width:11px;height:78px;gap:10px;}
 			.tube-colon i{width:5px;height:5px;}
 			.clock-label{font-size:12px;letter-spacing:2.5px;}
 
@@ -735,19 +738,36 @@
 			.updates>h2{font-size:19px;margin-bottom:14px;}
 			.upd-item{padding:13px 0;}
 
-			/* ---- Photos：相册改成「标题 + 缩略图网格」，一眼能看到照片 ---- */
-			.album-grid{grid-template-columns:1fr;gap:26px;}
-			.album{background:none;border:0;border-radius:0;overflow:visible;}
+			/* ---- Photos：一本相册一屏，往下翻才揭晓下一本 ---- */
+			html.photos-mode{scroll-snap-type:y mandatory;}
+			html.photos-mode::-webkit-scrollbar{width:0;height:0;}
+			.album-grid{display:block;counter-reset:alb;}
+			.album{
+				background:none;border:0;border-radius:0;overflow:visible;
+				counter-increment:alb;
+				min-height:calc(100dvh - var(--m-nav-h) - var(--m-safe-top) - 26px);
+				display:flex;flex-direction:column;justify-content:center;
+				padding:6px 0 26px;
+				scroll-snap-align:start;scroll-snap-stop:always;
+			}
 			.album:hover .polaroid{transform:none;}
-			.album-stack{display:grid;grid-template-columns:1fr 1fr;gap:9px;aspect-ratio:auto;}
+			.album-stack{
+				flex:1 1 auto;min-height:0;
+				display:grid;grid-template-columns:repeat(3,1fr);
+				grid-template-rows:auto minmax(0,1fr) auto;gap:7px;
+			}
+			.album-stack .polaroid:first-child{grid-column:1/-1;height:100%;}
+			.album-stack .polaroid:first-child figure{height:100%;}
+			.album-stack .polaroid:first-child img{aspect-ratio:auto;height:100%;object-fit:cover;}
+			.album-stack .polaroid:nth-child(n+5){display:none;}
 			.album-badge{
 				position:static;transform:none;grid-column:1/-1;order:-1;
 				justify-content:space-between;align-items:baseline;white-space:normal;
-				background:none;backdrop-filter:none;padding:0 2px 9px;border-radius:0;
-				border-bottom:1px solid rgba(255,255,255,.075);margin-bottom:3px;
+				background:none;backdrop-filter:none;padding:0 2px 10px;border-radius:0;
+				border-bottom:1px solid rgba(255,255,255,.075);margin-bottom:8px;
 			}
 			html[data-theme="light"] .album-badge{border-bottom-color:rgba(0,0,0,.08);}
-			.album-badge .album-name{color:var(--text);font-size:17px;}
+			.album-badge .album-name{color:var(--text);font-size:19px;}
 			.album-badge .album-count{color:var(--text-3);font-size:12px;}
 			.polaroid{
 				position:static!important;left:auto!important;top:auto!important;
@@ -755,9 +775,10 @@
 			}
 			.polaroid figure{padding:5px;border-radius:5px;box-shadow:0 10px 22px -16px rgba(0,0,0,.9);}
 			.polaroid img{aspect-ratio:1/1;height:auto;border-radius:3px;}
+			.album-stack .polaroid:first-child img{aspect-ratio:4/3;}
 			#view-photos .album:after{
-				content:"轻点任意照片可全屏查看";
-				display:block;margin-top:10px;color:var(--text-3);font-size:12px;text-align:center;
+				content:"第 " counter(alb) " 本 · 轻点照片看大图";
+				display:block;margin-top:12px;color:var(--text-3);font-size:12px;text-align:center;
 			}
 
 			/* ---- About ---- */
@@ -849,7 +870,7 @@
 		   手机端首页一屏化：首页不再靠下滑堆料，一屏看完「我是谁 + 去哪」，
 		   其余内容全部走底部导航切页。桌面端不受影响（.m-quick 默认隐藏）。
 		   ============================================================ */
-		.m-quick,.m-recent{display:none;}
+		.m-quick{display:none;}
 
 		@media (max-width:640px){
 			/* 首页撑满一屏：视口 − 底部导航 − 顶部安全区 − 底部安全区 − 上下留白 */
@@ -860,31 +881,30 @@
 				min-height:440px;
 			}
 			#view-home .board{
-				flex:1 1 auto;display:flex;flex-direction:column;gap:11px;
+				flex:1 1 auto;display:flex;flex-direction:column;gap:12px;
 				width:100%;height:100%;min-height:0;min-width:0;
 			}
-			/* 手机上除了 hero / 时钟 / 快捷入口 / 最近，其余卡片全部收起 */
+			/* 手机上只保留 hero / 时钟 / 快捷入口三块，其余卡片全部收起 */
 			#view-home .board > *{display:none!important;}
 			#view-home .board > .t-hero{display:flex!important;flex:0 0 auto;}
 			#view-home .board > .t-clock{display:flex!important;flex:0 0 auto;}
-			#view-home .board > .m-quick{display:grid!important;flex:0 0 auto;grid-template-columns:1fr 1fr;gap:10px;}
-			#view-home .board > .m-recent{display:flex!important;flex:1 1 auto;min-height:118px;}
+			#view-home .board > .m-quick{display:grid!important;flex:1 1 auto;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;min-height:134px;}
 
-			/* hero：内容自然撑开，按钮紧跟简介，不再留大空隙 */
-			#view-home .hero-text{gap:11px;height:auto;}
-			#view-home .hero-text h1{font-size:29px;line-height:1.14;}
+			/* hero：字号放大到一屏的主角位置，按钮紧跟简介 */
+			#view-home .hero-text{gap:13px;height:auto;}
+			#view-home .hero-text h1{font-size:34px;line-height:1.12;}
 			#view-home .hero-text p{
-				font-size:14px;line-height:1.76;
+				font-size:15px;line-height:1.86;
 				display:block;overflow:visible;
 			}
-			#view-home .hero-actions{margin-top:2px;gap:9px;}
+			#view-home .hero-actions{margin-top:4px;gap:10px;}
 
-			/* 时钟卡改成一条紧凑状态条：数字居中，标签跟在右侧 */
+			/* 时钟卡：一条横向状态条，数字居中、标签在右 */
 			#view-home .now-bg{
-				flex-direction:row;align-items:center;justify-content:center;gap:14px;
-				padding:12px 14px;
+				flex-direction:row;align-items:center;justify-content:center;gap:16px;
+				padding:16px 16px 14px;
 			}
-			#view-home .clock-tubes{padding-bottom:9px;gap:5px;}
+			#view-home .clock-tubes{padding-bottom:11px;gap:6px;}
 			#view-home .clock-label{white-space:nowrap;letter-spacing:2px;}
 
 			/* 首页不留页脚，保证严格一屏 */
@@ -892,7 +912,7 @@
 
 			/* 快捷入口 */
 			.m-quick .q{
-				display:flex;align-items:center;gap:10px;min-height:62px;
+				display:flex;align-items:center;gap:11px;min-height:62px;height:100%;
 				padding:12px 13px;border-radius:18px;
 				background:var(--card);border:1px solid rgba(255,255,255,.075);
 				box-shadow:0 10px 26px -22px rgba(0,0,0,.9);
@@ -908,22 +928,6 @@
 			.m-quick .q-txt{display:flex;flex-direction:column;gap:3px;min-width:0;}
 			.m-quick .q-txt b{font-size:14.5px;font-weight:600;line-height:1.2;color:var(--text);}
 			.m-quick .q-txt i{font-size:12px;font-style:normal;color:var(--text-3);line-height:1.2;}
-
-			/* 「最近」块：一条最新博客 + 三张照片，吃掉首页剩余高度 */
-			.m-recent{flex-direction:column;justify-content:center;gap:10px;min-width:0;}
-			.m-recent .r-shots{flex:1 1 auto;max-height:200px;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
-			.m-recent .r-head{display:flex;justify-content:space-between;align-items:baseline;flex:0 0 auto;}
-			.m-recent .r-head span{font-size:12px;letter-spacing:1.5px;color:var(--text-3);}
-			.m-recent .r-head a{font-size:12px;color:var(--text-3);}
-			.m-recent .r-post{display:flex;align-items:baseline;gap:8px;min-width:0;flex:0 0 auto;}
-			.m-recent .r-date{flex-shrink:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--text-3);}
-			.m-recent .r-title{
-				font-size:15px;font-weight:600;color:var(--text);line-height:1.4;
-				overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-			}
-
-			.m-recent .r-shots a{display:block;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.04);}
-			.m-recent .r-shots img{display:block;width:100%;height:100%;object-fit:cover;}
 		}
 
 		/* 矮屏手机：收起时钟卡，简介压到 4 行，保证首页仍是一屏 */
@@ -936,7 +940,6 @@
 			}
 			#view-home .hero-text{gap:8px;}
 			.m-quick .q{min-height:56px;padding:10px 12px;}
-			.m-recent{min-height:104px;}
 		}
 
 

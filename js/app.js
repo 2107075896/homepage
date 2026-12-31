@@ -75,25 +75,34 @@
 
 			// 视图路由：首页卡片墙 / Blog / Photos / Notes / Links / About
 			var VIEWS={home:"view-home",blog:"view-blog",photos:"view-photos",notes:"view-notes",links:"view-links",about:"view-about",music:"view-music"};
+			// 立即归顶：临时关掉 html 的平滑滚动，避免切页时出现一段滚动动画
+			function jumpTop(){
+				var de=document.documentElement;
+				var prev=de.style.scrollBehavior;
+				de.style.scrollBehavior="auto";
+				window.scrollTo(0,0);
+				de.style.scrollBehavior=prev;
+			}
 			function showView(name){
 				if(!VIEWS[name])name="home";
 				Object.keys(VIEWS).forEach(function(k){
 					document.getElementById(VIEWS[k]).hidden=(k!==name);
 				});
-				window.scrollTo(0,0);
+				jumpTop();
 			}
 			function route(){
 				var h=(location.hash||"").slice(1);
 				var name=VIEWS[h]?h:"home";
 				showView(name);
 				document.body.classList.toggle("is-home",name==="home");
+				document.documentElement.classList.toggle("photos-mode",name==="photos");
 				document.querySelectorAll("[data-nav]").forEach(function(x){
 					x.classList.toggle("active",x.getAttribute("data-nav")===name);
 				});
 				// 浏览器原生的 hash 锚点滚动会在 hashchange 之后才执行，
-				// 这里补一次滚动，保证每次切页都从顶部开始
-				requestAnimationFrame(function(){window.scrollTo(0,0);});
-				setTimeout(function(){window.scrollTo(0,0);},60);
+				// 这里补一次归顶，保证每次切页都从顶部开始
+				requestAnimationFrame(jumpTop);
+				setTimeout(jumpTop,60);
 			}
 			window.addEventListener("hashchange",route);
 			route();

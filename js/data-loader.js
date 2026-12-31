@@ -66,26 +66,6 @@
     }).join('');
   }
 
-  /* ---------- 手机端首页「最近」块 ---------- */
-  function renderRecent(posts, albums) {
-    var title = document.getElementById('mRecentTitle');
-    var date = document.getElementById('mRecentDate');
-    var shots = document.getElementById('mRecentShots');
-    if (!title || !shots) return;
-    var p = (posts || [])[0];
-    if (p) {
-      title.textContent = p.t || '（无标题）';
-      date.textContent = p.d || '';
-    }
-    var first = (albums || [])[0];
-    if (first && first.shots) {
-      shots.innerHTML = first.shots.slice(0, 3).map(function (s) {
-        return '<a href="#photos" aria-label="' + esc(first.name) + '"><img decoding="async" src="' +
-          s.src + '" alt="' + esc(first.name) + '"></a>';
-      }).join('');
-    }
-  }
-
   /* ---------- 博客文章：交给 app.js 渲染 ---------- */
   function loadPosts() {
     return get(BASE + 'posts.json').then(function (posts) {
@@ -113,9 +93,7 @@
       bind('notesGrid', 'notes.json', renderNotes),
       bind('albumGrid', 'albums.json', renderAlbums),
       bind('friendGrid', 'links.json', renderFriends),
-      Promise.all([get(BASE + 'posts.json'), get(BASE + 'albums.json')]).then(function (r) {
-        renderRecent(r[0], r[1]);
-      }).catch(function (e) { console.warn('[data-loader] 首页最近块加载失败：', e.message); }),
+
       get(BASE + 'photos-wall.json').then(function (w) {
         var top = document.getElementById('wallTop');
         var bottom = document.getElementById('wallBottom');
